@@ -2,6 +2,32 @@
 
 This repo demonstrates one competency: AI and agentic coding. It is a record of how I build with an AI pair: the workflow I run, the tools I drive on top of it, the skills I've built, and the discipline that keeps the output truthful. It isn't a claim that I invented an AI framework. It's the real work I ship with one.
 
+<!-- network-map:start -->
+## Network map
+
+A repo of written case studies and docs with no runtime code of its own. Its one network path is a CI job on a GitHub-hosted runner that requests every http link in the docs.
+
+```mermaid
+flowchart LR
+  subgraph h_gha["GitHub-hosted runner (ubuntu-latest)"]
+    n_linkcheck[/"Docs job in the checks workflow, check-docs.sh --external"/]
+  end
+  n_web(["Public sites linked from the docs"])
+  n_github(["GitHub Actions"])
+  n_linkcheck -->|"HTTP GET for each link"| n_web
+  n_github -->|"starts on push to main and on pull requests"| n_linkcheck
+  classDef process fill:#e8f1ff,stroke:#3567b5,color:#10233f
+  classDef job fill:#fff4dd,stroke:#b07a12,color:#3a2700
+  classDef client fill:#eefbea,stroke:#3b8a2e,color:#12300c
+  classDef store fill:#f3ecff,stroke:#6a46b0,color:#24133f
+  classDef external fill:#f4f4f4,stroke:#777,color:#222,stroke-dasharray: 4 3
+  class n_linkcheck job
+  class n_web,n_github external
+```
+
+Boxes are processes in this repo, slanted boxes are scheduled or CI jobs, double boxes are clients, cylinders are data stores, and dashed rounded boxes are outside services. Each outer box is a host boundary. Every part cites a file and line in this repo, checked at commit `ace4dbe`.
+<!-- network-map:end -->
+
 A project earns a place here only if I built it with AI. The security and GRC depth those projects also prove lives on my résumé site. Here, each case study leads with *how* it was built, not what it does.
 
 The flagship is a fleet compliance auditor I designed, built, and hardened with an AI pair. The other case studies are below.
